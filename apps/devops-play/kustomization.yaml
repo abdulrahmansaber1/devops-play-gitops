@@ -4,8 +4,8 @@ kind: Kustomization
 namespace: devops-play
 
 resources:
-  - ../namespace.yaml
-  - ../configmap.yaml
+  - namespace.yaml
+  - configmap.yaml
   - mysql/pvc.yaml
   - mysql/deployment.yaml
   - mysql/service.yaml
@@ -19,8 +19,6 @@ resources:
   - gateway/service.yaml
   - gateway/ingress.yaml
 
-# Image overrides — this is the ONLY thing CI touches on each push.
-# The workflow will run `kustomize edit set image` to bump these tags.
 images:
   - name: devops-play/auth
     newName: ghcr.io/abdulrahmansaber1/devops-play-auth
