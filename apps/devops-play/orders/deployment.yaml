@@ -16,7 +16,7 @@ spec:
       containers:
         - name: orders
           image: devops-play/orders:1.0
-          imagePullPolicy: Never
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8003
           envFrom:

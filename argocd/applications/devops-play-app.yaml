@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: devops-play
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: devops-play
+  source:
+    repoURL: https://github.com/abdulrahmansaber1/devops-play-gitops
+    targetRevision: main
+    path: apps/devops-play
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: devops-play
+  syncPolicy:
+    automated:
+      prune: true # delete resources removed from git
+      selfHeal: true # revert manual cluster edits back to git state
+    syncOptions:
+      - CreateNamespace=false # namespace is created by the manifest itself
+      - ApplyOutOfSyncOnly=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 3m
+  revisionHistoryLimit: 5

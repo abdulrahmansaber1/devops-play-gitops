@@ -16,7 +16,7 @@ spec:
       containers:
         - name: products
           image: devops-play/products:1.0
-          imagePullPolicy: Never
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8002
           envFrom:

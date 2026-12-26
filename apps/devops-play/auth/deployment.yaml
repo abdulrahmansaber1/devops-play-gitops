@@ -16,7 +16,7 @@ spec:
       containers:
         - name: auth
           image: devops-play/auth:1.0
-          imagePullPolicy: Never
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8001
           envFrom:

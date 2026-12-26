@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: devops-play
+  namespace: argocd
+spec:
+  description: DevOps Play Project
+  sourceRepos:
+    - "https://github.com/abdulrahmansaber1/devops-play-gitops"
+  destinations:
+    - namespace: devops-play
+      server: https://kubernetes.default.svc
+
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+
+  namespaceResourceWhitelist:
+    - group: ""
+      kind: "*"
+    - group: "apps"
+      kind: "*"
+    - group: "networking.k8s.io"
+      kind: "*"
