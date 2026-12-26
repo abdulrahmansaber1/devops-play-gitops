@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders
+  namespace: devops-play
+spec:
+  selector:
+    app: orders
+  ports:
+    - port: 8003
+      targetPort: 8003

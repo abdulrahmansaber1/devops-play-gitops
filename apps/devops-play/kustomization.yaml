@@ -1,0 +1,36 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: devops-play
+
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - mysql/pvc.yaml
+  - mysql/deployment.yaml
+  - mysql/service.yaml
+  - auth/deployment.yaml
+  - auth/service.yaml
+  - products/deployment.yaml
+  - products/service.yaml
+  - orders/deployment.yaml
+  - orders/service.yaml
+  - gateway/deployment.yaml
+  - gateway/service.yaml
+  - gateway/ingress.yaml
+
+# Image overrides — this is the ONLY thing CI touches on each push.
+# The workflow will run `kustomize edit set image` to bump these tags.
+images:
+  - name: devops-play/auth
+    newName: ghcr.io/abdulrahmansaber1/devops-play-auth
+    newTag: sha-0000000
+  - name: devops-play/products
+    newName: ghcr.io/abdulrahmansaber1/devops-play-products
+    newTag: sha-0000000
+  - name: devops-play/orders
+    newName: ghcr.io/abdulrahmansaber1/devops-play-orders
+    newTag: sha-0000000
+  - name: devops-play/gateway
+    newName: ghcr.io/abdulrahmansaber1/devops-play-gateway
+    newTag: sha-0000000
