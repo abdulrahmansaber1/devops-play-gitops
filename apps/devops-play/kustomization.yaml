@@ -23,13 +23,13 @@ resources:
 images:
 - name: devops-play/auth
   newName: ghcr.io/abdulrahmansaber1/devops-play-auth
-  newTag: sha-5b07243
+  newTag: sha-8ea5051
 - name: devops-play/gateway
   newName: ghcr.io/abdulrahmansaber1/devops-play-gateway
-  newTag: sha-5b07243
+  newTag: sha-8ea5051
 - name: devops-play/orders
   newName: ghcr.io/abdulrahmansaber1/devops-play-orders
-  newTag: sha-5b07243
+  newTag: sha-8ea5051
 - name: devops-play/products
   newName: ghcr.io/abdulrahmansaber1/devops-play-products
-  newTag: sha-5b07243
+  newTag: sha-8ea5051
